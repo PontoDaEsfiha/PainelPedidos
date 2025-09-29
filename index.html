@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ponto da Esfiha - Painel Administrativo</title>
+    <meta name="description" content="Painel administrativo do Ponto da Esfiha - Gerencie pedidos e estoque">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-red: #DC2626;
+            --primary-red-dark: #991B1B;
+            --accent-gold: #F59E0B;
+            --accent-gold-dark: #D97706;
+            --neutral-black: #000;
+            --white: #FFFFFF;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-600: #6B7280;
+            --gray-900: #1F2937;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: var(--gray-900);
+            background: linear-gradient(135deg, var(--gray-50) 0%, var(--white) 100%);
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            width: 100%;
+            background: linear-gradient(to right, var(--neutral-black), var(--primary-red-dark));
+            border-bottom: 1px solid rgba(245, 158, 11, 0.2);
+            backdrop-filter: blur(8px);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold-dark) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--neutral-black);
+            font-weight: 800;
+        }
+
+        .brand-text {
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .brand-subtitle {
+            color: rgba(245, 158, 11, 0.8);
+            font-size: 0.875rem;
+        }
+
+        .logout-button {
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--primary-red-dark) 100%);
+            color: var(--white);
+            border: 1px solid var(--neutral-black);
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logout-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.3);
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            padding: 2rem 0;
+            min-height: calc(100vh - 140px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-title h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            font-family: 'Playfair Display', Georgia, serif;
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            font-size: 1.125rem;
+            color: var(--gray-600);
+        }
+
+        /* DASHBOARD CARDS */
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--gray-200);
+            transition: all 0.3s ease;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-icon.pending {
+            background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+            color: var(--neutral-black);
+        }
+
+        .card-icon.preparing {
+            background: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%);
+            color: var(--white);
+        }
+
+        .card-icon.ready {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: var(--white);
+        }
+
+        .card-icon.delivered {
+            background: linear-gradient(135deg, #6B7280 0%, #374151 100%);
+            color: var(--white);
+        }
+
+        .card-value {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-label {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+            font-weight: 500;
+        }
+
+        /* ORDERS SECTION */
+        .orders-section {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--gray-200);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', Georgia, serif;
+            color: var(--gray-900);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .filter-button {
+            padding: 0.5rem 1rem;
+            background: var(--gray-100);
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .filter-button.active {
+            background: var(--primary-red);
+            color: var(--white);
+            border-color: var(--primary-red);
+        }
+
+        .orders-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .order-card {
+            background: var(--gray-50);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--gray-200);
+            transition: all 0.2s ease;
+        }
+
+        .order-card:hover {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .order-info h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .order-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+
+        .order-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: rgba(245, 158, 11, 0.1);
+            color: #D97706;
+        }
+
+        .status-preparing {
+            background: rgba(59, 130, 246, 0.1);
+            color: #1D4ED8;
+        }
+
+        .status-ready {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+        }
+
+        .status-delivered {
+            background: rgba(107, 114, 128, 0.1);
+            color: #374151;
+        }
+
+        .order-items {
+            margin-bottom: 1rem;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-name {
+            font-weight: 500;
+        }
+
+        .item-quantity {
+            color: var(--gray-600);
+            font-size: 0.875rem;
+            margin-left: 0.5rem;
+        }
+
+        .item-price {
+            font-weight: 600;
+        }
+
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1.125rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid var(--gray-300);
+        }
+
+        .order-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .action-button {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .action-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .action-button.prepare {
+            background: var(--primary-red);
+            color: var(--white);
+        }
+
+        .action-button.ready {
+            background: var(--accent-gold);
+            color: var(--neutral-black);
+        }
+
+        .action-button.deliver {
+            background: #10B981;
+            color: var(--white);
+        }
+
+        .action-button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* LOADING AND STATES */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .error-state {
+            text-align: center;
+            padding: 2rem;
+            color: var(--primary-red);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: var(--gray-600);
+        }
+
+        /* FOOTER */
+        .footer {
+            background-color: #000000;
+            color: var(--white);
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            text-align: center;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo i {
+            color: var(--accent-gold);
+        }
+
+        .footer-text {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1rem;
+        }
+
+        .footer-credits {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 0.75rem 1rem;
+            }
+
+            .brand-text {
+                font-size: 1.25rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .section-title h1 {
+                font-size: 2rem;
+            }
+
+            .dashboard-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .filter-buttons {
+                width: 100%;
+                overflow-x: auto;
+            }
+
+            .order-header {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .order-actions {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .dashboard-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .order-meta {
+                flex-direction: column;
+                gap: 0.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-store"></i>
+                </div>
+                <div>
+                    <div class="brand-text">Ponto da Esfiha</div>
+                    <div class="brand-subtitle">Painel Administrativo</div>
+                </div>
+            </div>
+            <button class="logout-button" id="logoutButton">
+                <i class="fas fa-sign-out-alt"></i>
+                Sair
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+        <div class="container">
+            <div class="section-title">
+                <h1>Painel de Controle</h1>
+                <p>Gerencie pedidos e acompanhe o status em tempo real</p>
+            </div>
+
+            <!-- DASHBOARD CARDS -->
+            <div class="dashboard-cards">
+                <div class="dashboard-card">
+                    <div class="card-icon pending">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="card-value" id="pendingCount">0</div>
+                    <div class="card-label">Pedidos Pendentes</div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="card-icon preparing">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="card-value" id="preparingCount">0</div>
+                    <div class="card-label">Em Preparação</div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="card-icon ready">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="card-value" id="readyCount">0</div>
+                    <div class="card-label">Prontos para Entrega</div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="card-icon delivered">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="card-value" id="deliveredCount">0</div>
+                    <div class="card-label">Entregues Hoje</div>
+                </div>
+            </div>
+
+            <!-- ORDERS SECTION -->
+            <div class="orders-section">
+                <div class="section-header">
+                    <h2>Pedidos Recentes</h2>
+                    <div class="filter-buttons">
+                        <button class="filter-button active" data-filter="all">Todos</button>
+                        <button class="filter-button" data-filter="pending">Pendentes</button>
+                        <button class="filter-button" data-filter="preparing">Preparando</button>
+                        <button class="filter-button" data-filter="ready">Prontos</button>
+                    </div>
+                </div>
+                <div class="orders-list" id="ordersList">
+                    <div class="empty-state">
+                        <i class="fas fa-spinner loading"></i>
+                        <p>Carregando pedidos...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-store"></i>
+                <span style="font-weight: 600;">Ponto da Esfiha</span>
+            </div>
+            <p class="footer-text">
+                Desenvolvido com <i class="fas fa-heart" style="color: #EF4444;"></i> pela
+            </p>
+            <div class="footer-credits" style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 0.5rem;">
+                <span>TopNotchStudio</span>
+                <i class="fas fa-palette" style="color: var(--accent-gold);"></i>
+            </div>
+            <div class="footer-credits" style="margin-top: 1rem;">
+                <p>© 2025 Ponto da Esfiha - Todos os direitos reservados</p>
+                <p>Painel Administrativo - Gerencie seus pedidos</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // CONFIGURAÇÃO DO SUPABASE
+        const SUPABASE_URL = "https://azajomymjsfeyqabgytl.supabase.co";
+        const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF6YWpvbXltanNmZXlxYWJneXRsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTkwOTM3ODcsImV4cCI6MjA3NDY2OTc4N30.HDCVP-sC8vyyBzDCxuMT5LTSDFflmJSHyP51TXxD4Og";
+        
+        const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        // ESTADO DA APLICAÇÃO
+        let orders = [];
+        let currentFilter = 'all';
+        let isLoading = true;
+
+        // INICIALIZAÇÃO
+        document.addEventListener('DOMContentLoaded', function() {
+            setupEventListeners();
+            loadOrders();
+            setupRealtimeSubscription();
+        });
+
+        // CONFIGURAÇÃO DOS EVENT LISTENERS
+        function setupEventListeners() {
+            // Filtros
+            document.querySelectorAll('.filter-button').forEach(button => {
+                button.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-button').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    currentFilter = this.dataset.filter;
+                    renderOrders();
+                });
+            });
+            
+            // Logout
+            document.getElementById('logoutButton').addEventListener('click', function() {
+                if (confirm('Tem certeza que deseja sair?')) {
+                    alert('Sessão encerrada');
+                    // Em uma aplicação real, aqui você limparia a sessão
+                }
+            });
+        }
+
+        // CARREGAR PEDIDOS DO SUPABASE
+        async function loadOrders() {
+            try {
+                isLoading = true;
+                updateLoadingState();
+                
+                const { data, error } = await supabese
+                       .from('orders')
+                    .select('*')
+                    .order('created_at', { ascending: false });
+                
+                if (error) throw error;
+                
+                orders = data || [];
+                isLoading = false;
+                updateDashboard();
+                renderOrders();
+                
+            } catch (error) {
+                console.error('Erro ao carregar pedidos:', error);
+                isLoading = false;
+                showErrorState('Erro ao carregar pedidos: ' + error.message);
+                
+                // Fallback para dados de exemplo se a tabela não existir
+                if (error.message.includes('does not exist')) {
+                    orders = getMockOrders();
+                    updateDashboard();
+                    renderOrders();
+                    showNotification('Usando dados de exemplo. Configure a tabela "orders" no Supabase.', 'warning');
+                }
+            }
+        }
+
+        // ATUALIZAR STATUS DO PEDIDO
+        async function updateOrderStatus(orderId, newStatus) {
+            const button = event.target;
+            const originalText = button.innerHTML;
+            
+            try {
+                // Mostrar loading no botão
+                button.innerHTML = '<i class="fas fa-spinner loading"></i> Processando...';
+                button.disabled = true;
+                
+                // Atualizar no Supabase
+                const { data, error } = await supabase
+                    .from('orders')
+                    .update({ 
+                        status: newStatus, 
+                        updated_at: new Date().toISOString() 
+                    })
+                    .eq('id', orderId)
+                    .select();
+                
+                if (error) throw error;
+                
+                // Atualizar localmente
+                const orderIndex = orders.findIndex(order => order.id === orderId);
+                if (orderIndex !== -1) {
+                    orders[orderIndex].status = newStatus;
+                    orders[orderIndex].updated_at = new Date().toISOString();
+                }
+                
+                updateDashboard();
+                renderOrders();
+                showNotification(`Pedido #${orderId} atualizado para "${getStatusText(newStatus)}"`);
+                
+            } catch (error) {
+                console.error('Erro ao atualizar pedido:', error);
+                showNotification('Erro ao atualizar pedido: ' + error.message, 'error');
+                
+                // Restaurar texto original do botão
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }
+        }
+
+        // CONFIGURAR SUBSCRIÇÃO EM TEMPO REAL
+        function setupRealtimeSubscription() {
+            const channel = supabase
+                .channel('orders-channel')
+                .on('postgres_changes', 
+                    { event: '*', schema: 'public', table: 'orders' }, 
+                    (payload) => {
+                        console.log('Mudança em tempo real:', payload);
+                        
+                        if (payload.eventType === 'INSERT') {
+                            // Novo pedido
+                            orders.unshift(payload.new);
+                            updateDashboard();
+                            renderOrders();
+                            showNotification(`Novo pedido recebido - Mesa ${payload.new.table_number}`);
+                        } else if (payload.eventType === 'UPDATE') {
+                            // Pedido atualizado
+                            const index = orders.findIndex(order => order.id === payload.new.id);
+                            if (index !== -1) {
+                                orders[index] = payload.new;
+                            } else {
+                                // Se não encontrou, adiciona (pode ser um novo pedido de outra sessão)
+                                orders.unshift(payload.new);
+                            }
+                            updateDashboard();
+                            renderOrders();
+                        } else if (payload.eventType === 'DELETE') {
+                            // Pedido removido
+                            orders = orders.filter(order => order.id !== payload.old.id);
+                            updateDashboard();
+                            renderOrders();
+                        }
+                    }
+                )
+                .subscribe((status) => {
+                    if (status === 'SUBSCRIBED') {
+                        console.log('Conectado em tempo real com Supabase');
+                    }
+                });
+        }
+
+        // ATUALIZAR DASHBOARD
+        function updateDashboard() {
+            const pendingCount = orders.filter(order => order.status === 'pending').length;
+            const preparingCount = orders.filter(order => order.status === 'preparing').length;
+            const readyCount = orders.filter(order => order.status === 'ready').length;
+            
+            // Para entregues, contar apenas os do dia atual
+            const today = new Date().toISOString().split('T')[0];
+            const deliveredCount = orders.filter(order => 
+                order.status === 'delivered' && 
+                order.updated_at && 
+                order.updated_at.split('T')[0] === today
+            ).length;
+
+            document.getElementById('pendingCount').textContent = pendingCount;
+            document.getElementById('preparingCount').textContent = preparingCount;
+            document.getElementById('readyCount').textContent = readyCount;
+            document.getElementById('deliveredCount').textContent = deliveredCount;
+        }
+
+        // RENDERIZAR PEDIDOS
+        function renderOrders() {
+            const ordersList = document.getElementById('ordersList');
+            
+            if (isLoading) {
+                updateLoadingState();
+                return;
+            }
+            
+            let filteredOrders = orders;
+            
+            if (currentFilter !== 'all') {
+                filteredOrders = orders.filter(order => order.status === currentFilter);
+            }
+            
+            // Ordenar por data (mais recente primeiro)
+            filteredOrders.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+            
+            if (filteredOrders.length === 0) {
+                ordersList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-clipboard-list" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <p>Nenhum pedido ${currentFilter !== 'all' ? `com status "${getStatusText(currentFilter)}"` : ''} encontrado</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            ordersList.innerHTML = filteredOrders.map(order => `
+                <div class="order-card" data-order-id="${order.id}">
+                    <div class="order-header">
+                        <div class="order-info">
+                            <h3>Pedido #${order.id}</h3>
+                            <div class="order-meta">
+                                <span><i class="fas fa-user"></i> ${escapeHtml(order.customer_name || 'Cliente')}</span>
+                                <span><i class="fas fa-table"></i> Mesa ${escapeHtml(order.table_number || 'N/A')}</span>
+                                <span><i class="fas fa-clock"></i> ${formatTimeAgo(order.created_at)}</span>
+                            </div>
+                        </div>
+                        <div class="order-status ${getStatusClass(order.status)}">
+                            ${getStatusText(order.status)}
+                        </div>
+                    </div>
+                    
+                    <div class="order-items">
+                        ${renderOrderItems(order.items)}
+                    </div>
+                    
+                    ${order.notes ? `
+                        <div style="margin-bottom: 1rem; font-size: 0.875rem; padding: 0.5rem; background: rgba(245, 158, 11, 0.1); border-radius: 6px;">
+                            <strong><i class="fas fa-sticky-note"></i> Observações:</strong> ${escapeHtml(order.notes)}
+                        </div>
+                    ` : ''}
+                    
+                    <div class="order-total">
+                        <span>Total:</span>
+                        <span>R$ ${(order.total || 0).toFixed(2)}</span>
+                    </div>
+                    
+                    <div class="order-actions">
+                        ${order.status === 'pending' ? `
+                            <button class="action-button prepare" onclick="updateOrderStatus(${order.id}, 'preparing')">
+                                <i class="fas fa-utensils"></i> Iniciar Preparo
+                            </button>
+                        ` : ''}
+                        
+                        ${order.status === 'preparing' ? `
+                            <button class="action-button ready" onclick="updateOrderStatus(${order.id}, 'ready')">
+                                <i class="fas fa-check-circle"></i> Marcar Pronto
+                            </button>
+                        ` : ''}
+                        
+                        ${order.status === 'ready' ? `
+                            <button class="action-button deliver" onclick="updateOrderStatus(${order.id}, 'delivered')">
+                                <i class="fas fa-truck"></i> Entregue
+                            </button>
+                        ` : ''}
+                        
+                        ${order.status === 'delivered' ? `
+                            <button class="action-button" style="background: var(--gray-600); color: white;" disabled>
+                                <i class="fas fa-check"></i> Finalizado
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // RENDERIZAR ITENS DO PEDIDO
+        function renderOrderItems(items) {
+            if (!items || !Array.isArray(items) || items.length === 0) {
+                return '<div class="order-item"><span>Nenhum item no pedido</span></div>';
+            }
+            
+            // Se items é uma string JSON, parse
+            let itemsArray = items;
+            if (typeof items === 'string') {
+                try {
+                    itemsArray = JSON.parse(items);
+                } catch (e) {
+                    itemsArray = [];
+                }
+            }
+            
+            return itemsArray.map(item => `
+                <div class="order-item">
+                    <div>
+                        <span class="item-name">${escapeHtml(item.name || item.nome || 'Produto')}</span>
+                        ${item.size ? `<span class="item-quantity">(${escapeHtml(item.size)})</span>` : ''}
+                        <span class="item-quantity">x${item.quantity || 1}</span>
+                    </div>
+                    <span class="item-price">R$ ${((item.price || 0) * (item.quantity || 1)).toFixed(2)}</span>
+                </div>
+            `).join('');
+        }
+
+        // FUNÇÕES AUXILIARES
+        function getStatusClass(status) {
+            switch(status) {
+                case 'pending': return 'status-pending';
+                case 'preparing': return 'status-preparing';
+                case 'ready': return 'status-ready';
+                case 'delivered': return 'status-delivered';
+                default: return 'status-pending';
+            }
+        }
+
+        function getStatusText(status) {
+            switch(status) {
+                case 'pending': return 'Pendente';
+                case 'preparing': return 'Preparando';
+                case 'ready': return 'Pronto';
+                case 'delivered': return 'Entregue';
+                default: return 'Pendente';
+            }
+        }
+
+        function formatTimeAgo(timestamp) {
+            if (!timestamp) return 'Data desconhecida';
+            
+            try {
+                const now = new Date();
+                const orderTime = new Date(timestamp);
+                const diffMs = now - orderTime;
+                const diffMins = Math.floor(diffMs / 60000);
+                
+                if (diffMins < 1) return 'Agora mesmo';
+                if (diffMins === 1) return '1 minuto atrás';
+                if (diffMins < 60) return `${diffMins} minutos atrás`;
+                
+                const diffHours = Math.floor(diffMins / 60);
+                if (diffHours === 1) return '1 hora atrás';
+                if (diffHours < 24) return `${diffHours} horas atrás`;
+                
+                const diffDays = Math.floor(diffHours / 24);
+                if (diffDays === 1) return '1 dia atrás';
+                return `${diffDays} dias atrás`;
+            } catch (e) {
+                return 'Data desconhecida';
+            }
+        }
+
+        function escapeHtml(text) {
+            if (!text && text !== 0) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // ESTADOS DA UI
+        function updateLoadingState() {
+            const ordersList = document.getElementById('ordersList');
+            if (isLoading) {
+                ordersList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-spinner loading"></i>
+                        <p>Carregando pedidos...</p>
+                    </div>
+                `;
+            }
+        }
+
+        function showErrorState(message) {
+            const ordersList = document.getElementById('ordersList');
+            ordersList.innerHTML = `
+                <div class="error-state">
+                    <i class="fas fa-exclamation-triangle" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                    <p>${message}</p>
+                    <button onclick="loadOrders()" style="margin-top: 1rem; padding: 0.5rem 1rem; background: var(--primary-red); color: white; border: none; border-radius: 6px; cursor: pointer;">
+                        <i class="fas fa-redo"></i> Tentar Novamente
+                    </button>
+                </div>
+            `;
+        }
+
+        // SISTEMA DE NOTIFICAÇÕES
+        function showNotification(message, type = 'success') {
+            // Criar elemento de notificação
+            const notification = document.createElement('div');
+            
+            let backgroundColor = 'linear-gradient(135deg, var(--primary-red) 0%, var(--primary-red-dark) 100%)';
+            let icon = 'fa-bell';
+            
+            if (type === 'error') {
+                backgroundColor = 'linear-gradient(135deg, #EF4444 0%, #DC2626 100%)';
+                icon = 'fa-exclamation-triangle';
+            } else if (type === 'warning') {
+                backgroundColor = 'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)';
+                icon = 'fa-exclamation-circle';
+            } else if (type === 'success') {
+                backgroundColor = 'linear-gradient(135deg, #10B981 0%, #059669 100%)';
+                icon = 'fa-check-circle';
+            }
+            
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${backgroundColor};
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 12px;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+                z-index: 1000;
+                transform: translateX(400px);
+                transition: transform 0.3s ease;
+                max-width: 300px;
+            `;
+            notification.innerHTML = `
+                <div style="font-weight: 600; margin-bottom: 0.25rem;">
+                    <i class="fas ${icon}"></i> Notificação
+                </div>
+                <div style="font-size: 0.875rem;">${message}</div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Animar entrada
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // Remover após 5 segundos
+            setTimeout(() => {
+                notification.style.transform = 'translateX(400px)';
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 5000);
+        }
+
+        // DADOS DE EXEMPLO PARA QUANDO O SUPABASE NÃO ESTIVER CONFIGURADO
+        function getMockOrders() {
+            return [
+                {
+                    id: 1,
+                    customer_name: "João Silva",
+                    table_number: "5",
+                    status: "pending",
+                    items: [
+                        { name: "Pizza Muçarela", quantity: 1, price: 35.00, size: "Broto" },
+                        { name: "Esfiha de Carne", quantity: 3, price: 6.50 },
+                        { name: "Coca-Cola 600ml", quantity: 1, price: 8.00 }
+                    ],
+                    total: 62.50,
+                    created_at: new Date(Date.now() - 15 * 60000).toISOString(),
+                    notes: "Sem cebola na pizza"
+                },
+                {
+                    id: 2,
+                    customer_name: "Maria Santos",
+                    table_number: "12",
+                    status: "preparing",
+                    items: [
+                        { name: "Pizza Calabresa", quantity: 1, price: 40.00, size: "Grande" },
+                        { name: "Esfiha de Queijo", quantity: 2, price: 6.00 }
+                    ],
+                    total: 52.00,
+                    created_at: new Date(Date.now() - 25 * 60000).toISOString(),
+                    notes: ""
+                },
+                {
+                    id: 3,
+                    customer_name: "Carlos Oliveira",
+                    table_number: "8",
+                    status: "ready",
+                    items: [
+                        { name: "Beirute de Frango", quantity: 1, price: 18.00 },
+                        { name: "Batata Frita Grande", quantity: 1, price: 25.00 },
+                        { name: "Suco de Laranja", quantity: 2, price: 8.00 }
+                    ],
+                    total: 59.00,
+                    created_at: new Date(Date.now() - 35 * 60000).toISOString(),
+                    notes: "Beirute bem passado"
+                }
+            ];
+        }
+    </script>
+</body>
+</html>
